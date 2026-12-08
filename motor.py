@@ -47,6 +47,7 @@ st.markdown(
 with st.form("form_warrior"):
     col1, col2 = st.columns(2)
     with col1:
+        taller = st.selectbox("🏭 Taller:", options=["1", "2"])
         nombre = st.text_input("👤 Cliente:")
         celular = st.text_input("📱 WhatsApp (ej. 0991234567):")
         articulo = st.text_input("💼 Artículo:")
@@ -84,9 +85,10 @@ if submit:
         f_e = fecha_entrega.strftime("%d/%m/%Y")
         h_e = hora_entrega.strftime("%I:%M %p")
 
-        # Mensaje con la estructura solicitada (Domicilio, Web, Redes, Nota y Agradecimiento)
+        # Mensaje con la estructura solicitada (Taller, Domicilio, Web, Redes, Nota y Agradecimiento)
         msg_wa = (
             f"👞🔨 *THE WARRIOR BROTHERS*\n"
+            f"🏭 *Taller:* {taller}\n"
             f"------------------------------------------\n"
             f"¡Hola *{nombre.strip().upper()}*! ✅\n"
             f"Confirmamos la recepción de su *{articulo.strip().lower()}*:\n\n"
@@ -140,4 +142,3 @@ st.markdown(
     " Ecuador 🛡️⚒️</center>",
     unsafe_allow_html=True,
 )
-    
